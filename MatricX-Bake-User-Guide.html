@@ -3,7 +3,7 @@
 <link rel="icon" type="image/png" href="https://eidosedgestudio.com/logo.png">
 <link rel="apple-touch-icon" href="https://eidosedgestudio.com/logo.png">
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "44709f751491424a80f4cc6aa5ee3139"}'></script><!-- End Cloudflare Web Analytics -->
-<title>MatricX Bake 1.7.8 — Official User Guide</title>
+<title>MatricX Bake 1.9.1 — Official User Guide</title>
 <style>
   :root{
     --bg:#111111; --panel:#1b1b1b; --panel2:#202020; --line:#2e2e2e;
@@ -124,12 +124,12 @@
   <h1>MATRICX<span class="pro">BAKE</span></h1>
   <div class="rule"></div>
   <h2>Official User Guide</h2>
-  <p class="sub">Material baking · shared texture sets · decals · game export · version 1.7.8</p>
+  <p class="sub">Material baking · high-poly to low-poly · shared texture sets · decals · game export · version 1.9.1</p>
 
   <div class="badges">
     <span class="badge on">BLENDER ADD-ON</span>
-    <span class="badge">v1.7.8</span>
-    <span class="badge">OCTOBER 2026</span>
+    <span class="badge">v1.9.1</span>
+    <span class="badge">NOVEMBER 2026</span>
   </div>
   <p class="byline">Created by <b>Prasanth / Eidos Edge</b><br>
      Requires Blender 4.5+ · tested on 4.5, 5.1 and 5.2</p>
@@ -146,13 +146,14 @@
     <a href="#workflow"><span>03</span> Main workflow</a>
     <a href="#uvs"><span>04</span> Prepare Mesh and UVs</a>
     <a href="#maps"><span>05</span> Material Bake Maps</a>
-    <a href="#onetexture"><span>06</span> One Texture Set for multiple objects</a>
-    <a href="#packing"><span>07</span> Map Packing</a>
-    <a href="#setup"><span>08</span> Setup Baked Material</a>
-    <a href="#decals"><span>09</span> Decals, Final Bake, and Export</a>
-    <a href="#trouble"><span>10</span> Troubleshooting</a>
-    <a href="#platform"><span>11</span> Cross-platform notes and license</a>
-    <a href="#whatsnew"><span>12</span> What&rsquo;s new in 1.7</a>
+    <a href="#hightolow"><span>06</span> High-Poly to Low-Poly</a>
+    <a href="#onetexture"><span>07</span> One Texture Set for multiple objects</a>
+    <a href="#packing"><span>08</span> Map Packing</a>
+    <a href="#setup"><span>09</span> Setup Baked Material</a>
+    <a href="#decals"><span>10</span> Decals, Final Bake, and Export</a>
+    <a href="#trouble"><span>11</span> Troubleshooting</a>
+    <a href="#platform"><span>12</span> Cross-platform notes and license</a>
+    <a href="#whatsnew"><span>13</span> What&rsquo;s new in 1.9 and 1.7</a>
   </div>
 </section>
 
@@ -167,6 +168,8 @@
     <div class="card"><h4>One Texture Set</h4><p>Bake selected objects, collections, or visible objects into one shared atlas.</p></div>
     <div class="card"><h4>Robust Bake UVs</h4><p>Detect invalid or stacked layouts and create a dedicated non-overlapping bake UV.</p></div>
     <div class="card"><h4>Production Output</h4><p>Create maps, combine decals, final bake, and export FBX or GLB packages.</p></div>
+    <div class="card"><h4>High-Poly to Low-Poly</h4><p>Bake a detailed model's shape and material into a game-ready low-poly's UVs (new in 1.9).</p></div>
+    <div class="card"><h4>Universal Bake</h4><p>Materials from other add-ons, Fluent Materializer included, bake their real color, roughness and metallic.</p></div>
   </div>
 
   <div class="note"><p><b>Recommended workflow:</b> Prepare UVs, choose bake maps, check readiness, bake, then run Setup Baked Material.</p></div>
@@ -178,12 +181,12 @@
   <h2 class="sec">Install and Open</h2>
   <div class="rule"></div>
 
-  <p>MatricX Bake 1.7.8 is provided in two ZIP formats. Install <b style="color:var(--head)">one</b> of them, not both, and keep the ZIP compressed when installing.</p>
+  <p>MatricX Bake 1.9.1 is provided in two ZIP formats. Install <b style="color:var(--head)">one</b> of them, not both, and keep the ZIP compressed when installing.</p>
 
   <table>
     <tr><th>Package</th><th>Use For</th><th>Install Path</th></tr>
-    <tr><td><b>MatricX_Bake_1.7.8_Blender_Extension.zip</b></td><td>Blender Extension install (recommended).</td><td>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</td></tr>
-    <tr><td><b>MatricX_Bake_1.7.8_Addon.zip</b></td><td>Classic Blender add-on install.</td><td>Edit &gt; Preferences &gt; Add-ons &gt; Install from Disk, then enable MatricX Bake</td></tr>
+    <tr><td><b>MatricX_Bake_1.9.1_Blender_Extension.zip</b></td><td>Blender Extension install (recommended).</td><td>Edit &gt; Preferences &gt; Get Extensions &gt; Install from Disk</td></tr>
+    <tr><td><b>MatricX_Bake_1.9.1_Addon.zip</b></td><td>Classic Blender add-on install.</td><td>Edit &gt; Preferences &gt; Add-ons &gt; Install from Disk, then enable MatricX Bake</td></tr>
   </table>
 
   <h3>Supported Blender Versions</h3>
@@ -201,10 +204,10 @@
   <ol>
     <li>Disable older MatricX Bake versions.</li>
     <li>Remove old copies from Blender add-ons or extension folders.</li>
-    <li>Install the 1.7.8 ZIP.</li>
+    <li>Install the 1.9.1 ZIP.</li>
     <li>Restart Blender if an older module was already loaded.</li>
   </ol>
-  <div class="note"><p>If Blender Development for VS Code is used, make sure the development path points to the current 1.7.8 source folder.</p></div>
+  <div class="note"><p>If Blender Development for VS Code is used, make sure the development path points to the current 1.9.1 source folder.</p></div>
 </section>
 
 <!-- ============================= WORKFLOW ============================= -->
@@ -229,7 +232,7 @@
   <ol>
     <li>Select the object or collection to bake.</li>
     <li>Use Prepare Mesh if UVs are missing or need a shared atlas.</li>
-    <li>Select maps under Material Bake.</li>
+    <li>Select maps under Material Bake. To bake a high-poly onto a low-poly, set <b style="color:var(--head)">Bake From</b> to <b style="color:var(--head)">High-Poly &#9656; Low-Poly</b> (Section 06).</li>
     <li>Choose Output, Map Packing, Objects, and Performance settings.</li>
     <li>Click Check, then Bake.</li>
     <li>Click Setup Baked Material to apply the baked maps. In a Selected, Collection or Visible scope it sets up every object in the scope.</li>
@@ -287,7 +290,7 @@
     <tr><td><b>Metallic</b></td><td>Metalness from material nodes or inferred fallback sources.</td><td>Non-Color</td></tr>
     <tr><td><b>Normal</b></td><td>Tangent-space normal detail.</td><td>Non-Color</td></tr>
     <tr><td><b>AO</b></td><td>Scene AO or material Ambient Occlusion node output.</td><td>Non-Color</td></tr>
-    <tr><td><b>Emission</b></td><td>Emission color from the material.</td><td>sRGB</td></tr>
+    <tr><td><b>Emission</b></td><td>Emission color times Emission Strength (limited to 0&ndash;1): a Principled BSDF at its defaults bakes black, as it renders.</td><td>sRGB</td></tr>
     <tr><td><b>Opacity</b></td><td>Alpha/transparent shader output. Glass and refraction shaders receive a glass-style opacity fallback.</td><td>Non-Color</td></tr>
     <tr><td><b>Height</b></td><td>Displacement or bump height sources.</td><td>Non-Color</td></tr>
   </table>
@@ -297,9 +300,50 @@
   <div class="note"><p>Scene lighting is baked onto the surface being baked. If Object A casts a shadow onto Object B, the shadow appears in Object B's Lit Color map.</p></div>
 </section>
 
+<!-- ============================= HIGH-POLY TO LOW-POLY ============================= -->
+<section id="hightolow">
+  <p class="kicker">SECTION 06</p>
+  <h2 class="sec">High-Poly to Low-Poly</h2>
+  <div class="rule"></div>
+
+  <p>Bake the detail of a high-poly model into the UVs of a low-poly one, ready for a game engine: Normal, Ambient Occlusion and the material maps.</p>
+
+  <div class="grid2">
+    <div class="card"><h4>High-poly</h4><p>The detailed model with its material, for example a MatricX Pro material. It needs no UVs, and its modifiers do not need to be applied.</p></div>
+    <div class="card"><h4>Low-poly</h4><p>The game mesh, in the same place. It needs clean UVs and no material, unless you use On Low-Poly (Fused).</p></div>
+  </div>
+
+  <h3>Bake</h3>
+  <ol>
+    <li>Select both meshes, in any order. Naming them <code>... high</code> and <code>... low</code> helps but is not required.</li>
+    <li>In <b style="color:var(--head)">2. Material Bake</b>, set <b style="color:var(--head)">Bake From</b> to <b style="color:var(--head)">High-Poly &#9656; Low-Poly</b>. The High to Low box shows which mesh is the Low and which the High.</li>
+    <li>Tick the maps: Base Color, Roughness, Metallic, Normal, and Ambient Occlusion if you need it. Emission and Opacity work too.</li>
+    <li>Press <b style="color:var(--head)">Check</b>: it runs a quick projection test. You want <code>Projection: 100% hit</code> or close to it. Then press <b style="color:var(--head)">Bake</b>.</li>
+    <li>Press <b style="color:var(--head)">Setup Baked Material</b>. The maps go onto the low-poly, whatever is selected at that moment.</li>
+  </ol>
+
+  <h3>Settings and Tools</h3>
+  <table>
+    <tr><th>Setting</th><th>What It Does</th><th>Default</th></tr>
+    <tr><td><b>Pairing</b></td><td>Auto: the low-poly is the mesh named like one (<code>low</code>, <code>low poly</code>, <code>_lp</code>), otherwise the mesh with the fewest faces. Active Object: the object clicked last.</td><td>Auto</td></tr>
+    <tr><td><b>UV Overlaps</b></td><td>Block offers Auto-Unwrap Low-Poly. Bake First Island is for mirrored parts that share texture space on purpose: the first island is baked and the others reuse it.</td><td>Block</td></tr>
+    <tr><td><b>Material</b></td><td>On High-Poly, On Low-Poly (Fused), or None for the shape only (Normal and AO).</td><td>On High-Poly</td></tr>
+    <tr><td><b>Cage</b></td><td>Auto: straight rays, with an automatic cage filling whatever they miss at hard edges. Averaged Cage suits smooth, rounded low-polys. Custom Object uses your own cage.</td><td>Auto</td></tr>
+    <tr><td><b>Auto Distance</b></td><td>Measures Extrusion and ray distance from the two meshes. Turn it off to set them yourself, or press Auto-Fit to fill them in.</td><td>On</td></tr>
+    <tr><td><b>Preview Cage</b></td><td>Shows the cage as a wireframe. Click again to hide it; it is also removed before every bake.</td><td>&ndash;</td></tr>
+    <tr><td><b>Anti-Aliasing / Samples</b></td><td>Bake larger and average down for clean edges / raise samples for smoother AO.</td><td>2x / 8</td></tr>
+  </table>
+
+  <h3>Fused Normal &mdash; Material on the Low-Poly</h3>
+  <p>The shape comes from the high-poly and the material's normal detail from the low-poly; the two are combined with Reoriented Normal Mapping, the method game studios use to combine normal maps. <b style="color:var(--head)">Material Detail Strength</b> scales the material's detail (0 keeps the shape only). <b style="color:var(--head)">Ignore Material Edge Rounding</b> leaves the material's Bevel out, since the high-poly already has real bevels. Edge Wear and similar masks follow the low-poly's edges here; use On High-Poly to have them follow the high-poly's bevels.</p>
+
+  <div class="note"><p><b>Missed rays never leave holes.</b> Where no ray finds the high-poly, the Normal is flat, AO is white, and the material maps take the low-poly's own material (or neutral grey). The panel reports the share that missed.</p></div>
+  <div class="note"><p><b>Speed:</b> high-to-low bakes are much faster on a GPU (Shared Settings &gt; Compute Device). For test bakes use 1K and Anti-Aliasing 1x: Anti-Aliasing 2x bakes at twice the resolution, four times the pixels.</p></div>
+</section>
+
 <!-- ============================= ONE TEXTURE SET ============================= -->
 <section id="onetexture">
-  <p class="kicker">SECTION 06</p>
+  <p class="kicker">SECTION 07</p>
   <h2 class="sec">One Texture Set for Multiple Objects</h2>
   <div class="rule"></div>
 
@@ -334,7 +378,7 @@
 
 <!-- ============================= MAP PACKING ============================= -->
 <section id="packing">
-  <p class="kicker">SECTION 07</p>
+  <p class="kicker">SECTION 08</p>
   <h2 class="sec">Map Packing</h2>
   <div class="rule"></div>
 
@@ -352,7 +396,7 @@
 
 <!-- ============================= SETUP BAKED MATERIAL ============================= -->
 <section id="setup">
-  <p class="kicker">SECTION 08</p>
+  <p class="kicker">SECTION 09</p>
   <h2 class="sec">Setup Baked Material</h2>
   <div class="rule"></div>
 
@@ -382,7 +426,7 @@
 
 <!-- ============================= DECALS, FINAL BAKE, EXPORT ============================= -->
 <section id="decals">
-  <p class="kicker">SECTION 09</p>
+  <p class="kicker">SECTION 10</p>
   <h2 class="sec">Decals, Final Bake, and Export</h2>
   <div class="rule"></div>
 
@@ -394,13 +438,15 @@
     <tr><td><b>Selected Only</b></td><td>Uses exactly the meshes you selected, decal or not.</td></tr>
   </table>
   <p>The panel shows how many decals will be baked before you start.</p>
+  <div class="note"><p><b>Shared UVs (1.9.1):</b> where a mesh shares UVs between two places &mdash; typically a Mirror modifier without a UV offset &mdash; Blender writes each shared texel only once, so a decal on one half can be overwritten. Check and Bake Scene Decals warn when a decal sits on such UVs, and the result line names any decal that baked 0 texels. For a one-sided decal, give that half its own UVs (Mirror modifier U Offset 1 and repack, or apply the mirror and unwrap). With shared UVs, a decal that bakes appears on both halves.</p></div>
+  <div class="note"><p><b>Matched decals (1.9.1):</b> decals matched to the surface in MatricX Pro (Match Subset / Decal to Target) take their color, roughness and metallic from the receiver. Bake Scene Decals leaves them out of those maps and writes a <code>_decal_pbrmask</code> map; Combine uses it, so the receiver's own maps stay under them and only their normal detail is added.</p></div>
 
   <h4>One Texture Set Decals</h4>
   <p>When Texture Set is set to One Texture Set, decal baking targets the full bake scope instead of only the active mesh. The add-on creates a temporary combined receiver, activates the shared atlas UV, and bakes decals into the same texture space as the shared material maps.</p>
   <p>Set the receiver meshes through the bake scope (for example a Collection) and parent the decals to the receivers &mdash; MatricX Pro does this when you place a decal. The decals may sit in the same collection as the receivers: they are never treated as receivers, and Material Bake, Setup Baked Material and Final Bake skip them. Shared outputs use names like <code>MX_Combined_decal_color.png</code> and <code>MX_Combined_decal_mask.png</code>.</p>
 
   <h3>Combine Decal &amp; Material</h3>
-  <p>Combine uses the decal mask for every channel and blends Base Color, Roughness, Metallic, and Normal into a new PBR material.</p>
+  <p>Combine uses the decal mask for every channel and blends Base Color, Roughness, Metallic, and Normal into a new PBR material. When the decal folder holds a <code>_decal_pbrmask</code> map (matched decals), that map drives Base Color, Roughness, Metallic and Emission instead, and Normal keeps the full mask.</p>
   <p>For One Texture Set, do not choose an individual target mesh. <b style="color:var(--head)">Combine Set &amp; Apply to All</b> reads the shared manifest, resolves material and decal folders automatically, uses the named atlas UV, and assigns one combined material to every receiver mesh. It works without an active object. Decals can occupy only a few atlas regions; every receiver still needs the shared material so those regions appear on the correct parts.</p>
   <p>Combine creates the live PBR material. Run Bake Final Maps for Entire Set afterward when flattened combined texture files are required. In One Texture Set mode, Final Bake also uses every receiver in the bake scope and does not require an active mesh.</p>
 
@@ -420,22 +466,28 @@
 
 <!-- ============================= TROUBLESHOOTING ============================= -->
 <section id="trouble">
-  <p class="kicker">SECTION 10</p>
+  <p class="kicker">SECTION 11</p>
   <h2 class="sec">Troubleshooting</h2>
   <div class="rule"></div>
 
   <table>
     <tr><th>Problem</th><th>Fix</th></tr>
+    <tr><td>Normal map looks yellow instead of purple</td><td>Before 1.9.1, normal maps baked after a decal bake in the same file had an inverted blue channel. Install 1.9.1 and bake them again; Final Bake included.</td></tr>
+    <tr><td>A decal bakes 0 texels, or only one of two decals appears</td><td>The decal sits on UVs shared with another part, usually a Mirror modifier without a UV offset. Give that part its own UVs, then bake decals again.</td></tr>
+    <tr><td>High to Low: Check reports missed rays</td><td>The high-poly does not cover the low-poly there: check that both meshes sit in the same place. Preview Cage shows where the rays start.</td></tr>
+    <tr><td>High to Low: the wrong mesh is the Low</td><td>Rename them (<code>... low</code> / <code>... high</code>), or set Pairing to Active Object and click the low-poly last.</td></tr>
+    <tr><td>High to Low: red Auto-Unwrap Low-Poly button</td><td>The low-poly's UVs overlap or are missing: click it, or choose Bake First Island for mirrored parts.</td></tr>
+    <tr><td>High to Low: the bake is slow or Blender seems frozen</td><td>Blender does not redraw while it bakes. Use a GPU (Compute Device), and 1K with Anti-Aliasing 1x for test bakes; 4K with Anti-Aliasing 2x bakes 8K internally and needs much more memory.</td></tr>
     <tr><td>Procedural texture looks stretched, repeated, or scrambled</td><td>Enable Auto-Fix Bake UVs, rebake, then run Setup Baked Material. For multiple objects, use One Texture Set with Pack Existing Islands or Rebuild Shared Atlas.</td></tr>
-    <tr><td>Shared atlas or baked material samples another object</td><td>Install 1.7.8 and rebake. Combined material/final bakes now use source topology so modifier-generated inherited UVs cannot overwrite unrelated atlas regions.</td></tr>
+    <tr><td>Shared atlas or baked material samples another object</td><td>Install the current version and rebake. Combined material/final bakes now use source topology so modifier-generated inherited UVs cannot overwrite unrelated atlas regions.</td></tr>
     <tr><td>Shared decal appears on no mesh after Combine</td><td>Use One Texture Set and click Combine Set &amp; Apply to All. The combined material must be assigned across the entire receiver scope, not only the mesh under one decal.</td></tr>
     <tr><td>Only one object receives the material</td><td>Set the same bake scope used for baking, then run Setup Baked Material in One Texture Set mode.</td></tr>
-    <tr><td>Gradient bakes as one color</td><td>Rebake with 1.7.8. The Base Color resolver supports Gradient Texture, ColorRamp, and Mix Color chains.</td></tr>
+    <tr><td>Gradient bakes as one color</td><td>Rebake with the current version. The Base Color resolver supports Gradient Texture, ColorRamp, and Mix Color chains.</td></tr>
     <tr><td>Scene light shadows missing</td><td>Enable Bake Lit Color and bake the object receiving the shadow; the shadows are in the LitColor map.</td></tr>
-    <tr><td>Grunge or wear bakes as streaks or at the wrong scale in One Texture Set</td><td>Install 1.7.8 and rebake. Each part now keeps its own rotation and scale while baking.</td></tr>
-    <tr><td>Panel says &ldquo;0 decals found for this target&rdquo;</td><td>Parent the decals to the target (MatricX Pro does this when placing them), or switch Decal Sources to Selected Only and select them. In One Texture Set mode, 1.7.8 finds decals that sit in the receivers' collection.</td></tr>
+    <tr><td>Grunge or wear bakes as streaks or at the wrong scale in One Texture Set</td><td>Install the current version and rebake. Each part now keeps its own rotation and scale while baking.</td></tr>
+    <tr><td>Panel says &ldquo;0 decals found for this target&rdquo;</td><td>Parent the decals to the target (MatricX Pro does this when placing them), or switch Decal Sources to Selected Only and select them. In One Texture Set mode, MatricX Bake finds decals that sit in the receivers' collection.</td></tr>
     <tr><td>Textures turn pink after moving a project</td><td>Bakes from 1.7.7 on are stored relative to the .blend. For older files, use File &gt; External Data &gt; Make Paths Relative, then save.</td></tr>
-    <tr><td>Trim faces lose their place on the trim sheet</td><td>Install 1.7.8. Prepare UVs keeps MatricX Pro trim faces and every bake step gives your active UV map back.</td></tr>
+    <tr><td>Trim faces lose their place on the trim sheet</td><td>Install the current version. Prepare UVs keeps MatricX Pro trim faces and every bake step gives your active UV map back.</td></tr>
     <tr><td>Packed map not found</td><td>Enable AO, Roughness, and Metallic before packing. Check the output folder and manifest.</td></tr>
     <tr><td>Advanced UV cannot run</td><td>On Windows, enable Online Access and download or set MinistryOfFlat_Release.zip. On macOS/Linux, Advanced uses Blender's built-in unwrap.</td></tr>
     <tr><td>Old version still loads</td><td>Remove old add-on copies and restart Blender. Check the VS Code Blender Development source path if used.</td></tr>
@@ -444,7 +496,7 @@
 
 <!-- ============================= PLATFORM & LICENSE ============================= -->
 <section id="platform">
-  <p class="kicker">SECTION 11</p>
+  <p class="kicker">SECTION 12</p>
   <h2 class="sec">Cross-Platform Notes</h2>
   <div class="rule"></div>
 
@@ -460,9 +512,22 @@
 
 <!-- ============================= WHAT'S NEW ============================= -->
 <section id="whatsnew">
-  <p class="kicker">SECTION 12</p>
-  <h2 class="sec">What&rsquo;s New in 1.7</h2>
+  <p class="kicker">SECTION 13</p>
+  <h2 class="sec">What&rsquo;s New in 1.9</h2>
   <div class="rule"></div>
+
+  <table>
+    <tr><th>Area</th><th>Change</th></tr>
+    <tr><td><b>High-Poly to Low-Poly</b></td><td>Bake a high-poly's shape and material into a low-poly's UVs, with automatic pairing, distances and cage; Fused Normal for materials on the low-poly; Preview Cage, Auto-Fit and Bake First Island (1.9.0). See Section 06.</td></tr>
+    <tr><td><b>Universal Bake</b></td><td>Materials from other add-ons bake their real Base Color, Roughness and Metallic, Fluent Materializer included (1.8.0).</td></tr>
+    <tr><td><b>Setup Baked Material</b></td><td>Always uses the object's latest bake, never another object's maps (1.9.0).</td></tr>
+    <tr><td><b>Emission</b></td><td>The Emission map is the color times Emission Strength (1.9.0).</td></tr>
+    <tr><td><b>Normal maps</b></td><td>Normal maps baked after a decal bake are no longer inverted (yellow) (1.9.1).</td></tr>
+    <tr><td><b>Decals on shared UVs</b></td><td>Check and Bake Scene Decals warn about decals on mirrored or shared UVs and name any decal that baked 0 texels (1.9.1).</td></tr>
+    <tr><td><b>Matched decals</b></td><td>Decals matched to the surface in MatricX Pro keep the receiver's own color, roughness and metallic (1.9.1).</td></tr>
+  </table>
+
+  <h3>Earlier: 1.7</h3>
 
   <table>
     <tr><th>Area</th><th>Change</th></tr>
@@ -477,6 +542,6 @@
   </table>
 </section>
 
-<footer>MatricX Bake 1.7.8 &middot; Official Documentation &middot; October 2026</footer>
+<footer>MatricX Bake 1.9.1 &middot; Official Documentation &middot; November 2026</footer>
 
 </div>

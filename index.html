@@ -4,20 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MatricX Bake — Procedural Materials In, Game-Ready Textures Out</title>
-<meta name="description" content="MatricX Bake for Blender bakes MatricX PRO materials, node setups and decals into clean PBR texture sets — one object, a collection or one shared atlas — and exports FBX or GLB for Unity, Unreal and Godot.">
+<meta name="description" content="MatricX Bake for Blender bakes MatricX PRO materials, node setups, decals and high-poly detail into clean PBR texture sets — one object, a collection, one shared atlas or a game-ready low-poly — and exports FBX or GLB for Unity, Unreal and Godot.">
 <link rel="canonical" href="https://eidosedgestudio.com/MatricX-Bake-Page/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eidos Edge">
 <meta property="og:url" content="https://eidosedgestudio.com/MatricX-Bake-Page/">
 <meta property="og:title" content="MatricX Bake — Procedural Materials In, Game-Ready Textures Out">
-<meta property="og:description" content="Bake materials and decals into PBR texture sets and export game assets from Blender 4.5–5.2.">
+<meta property="og:description" content="Bake materials, decals and high-poly detail into PBR texture sets and export game assets from Blender 4.5–5.2.">
 <meta property="og:image" content="https://eidosedgestudio.com/MatricX-Bake-Page/hero/bake-thumbnail.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="600">
 <meta property="og:image:alt" content="MatricX Bake: a fire hydrant split into its baked color, metallic, roughness and normal maps.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MatricX Bake — Procedural Materials In, Game-Ready Textures Out">
-<meta name="twitter:description" content="Bake materials and decals into PBR texture sets and export game assets from Blender 4.5–5.2.">
+<meta name="twitter:description" content="Bake materials, decals and high-poly detail into PBR texture sets and export game assets from Blender 4.5–5.2.">
 <meta name="twitter:image" content="https://eidosedgestudio.com/MatricX-Bake-Page/hero/bake-thumbnail.png?v=2">
 <meta name="twitter:image:alt" content="MatricX Bake: a fire hydrant split into its baked color, metallic, roughness and normal maps.">
 <link rel="icon" href="https://eidosedgestudio.com/favicon.ico" sizes="any">
@@ -169,6 +169,13 @@ section.hero { border-top: none; }
 .chip.accent { border-color: rgba(242,103,34,.5); color: var(--orange); }
 
 /* Note card */
+.new-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.new-item { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--green); border-radius: 0 8px 8px 0; padding: 18px 20px; }
+.new-item h3 { font-size: 19px; margin-bottom: 6px; }
+.new-item p { color: var(--muted); font-size: 14.5px; margin: 0; }
+.new-item.wide { grid-column: 1 / -1; border-left-color: var(--orange); }
+.new-item .ticks { margin-top: 10px; }
+.new-item .ticks li { font-size: 14.5px; margin-bottom: 6px; }
 .note-card { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--orange);
   border-radius: 0 8px 8px 0; padding: 18px 22px; color: var(--muted); font-size: 15px; }
 .note-card b { color: var(--orange); }
@@ -298,6 +305,7 @@ footer a:hover { color: var(--orange); }
 @media (max-width: 860px) {
   .nav { display: none; }
   .feature-card { grid-template-columns: 1fr; gap: 24px; }
+  .new-grid { grid-template-columns: 1fr; }
   .feature-card.flip .feature-media { order: 0; }
   .feature-grid { gap: 64px; }
   .steps, .specs, .products { grid-template-columns: 1fr; }
@@ -418,6 +426,7 @@ footer a:hover { color: var(--orange); }
     <a class="home-link" href="https://eidosedgestudio.com/" data-home><span aria-hidden="true">&larr;</span><span class="long">All add-ons</span><span class="short">Home</span></a>
     <nav class="nav" aria-label="Page sections">
       <a href="#features">Features</a>
+      <a href="#whats-new">What's new</a>
       <a href="#workflow">Workflow</a>
       <a href="#pricing">Pricing</a>
       <a href="#matricx-pro">For MatricX PRO</a>
@@ -432,12 +441,12 @@ footer a:hover { color: var(--orange); }
 
   <!-- HERO -->
   <section class="hero">
-    <div class="kicker center">MatricX Bake 1.7.8 · Blender 4.5 – 5.2</div>
+    <div class="kicker center">MatricX Bake 1.9.1 · Blender 4.5 – 5.2</div>
     <h1>Procedural Materials In.<br><span class="orange-text">Game-Ready Textures Out.</span></h1>
     <p class="hero-sub">
       Node materials only live inside Blender. <b>MatricX Bake turns them into clean PBR texture sets</b> &mdash;
-      one object, a whole collection, or one shared atlas &mdash; with your decals baked in, and exports the asset for
-      Unity, Unreal or Godot.
+      one object, a whole collection, or one shared atlas &mdash; with your decals baked in. <b>New in 1.9:</b> bake a
+      high-poly's detail onto a game-ready low-poly. Then export the asset for Unity, Unreal or Godot.
     </p>
 
     <div class="hero-img-wrap">
@@ -543,7 +552,6 @@ footer a:hover { color: var(--orange); }
 
       <div class="feature-card flip">
         <div class="feature-text">
-          <span class="tag">IMPROVED IN 1.7.8</span>
           <h3>One Texture Set <br><span class="orange-text">for the Whole Asset</span></h3>
           <p>Bake every part of a model &mdash; selected objects or a whole collection &mdash; into one shared atlas,
             one material and one set of maps.</p>
@@ -607,6 +615,30 @@ footer a:hover { color: var(--orange); }
     </div>
   </section>
 
+  <!-- WHAT'S NEW -->
+  <section id="whats-new">
+    <div class="section-head">
+      <div class="kicker center">New in 1.9</div>
+      <h2>High-Poly In.<br><span class="orange-text">Low-Poly Out.</span></h2>
+      <p>1.9 adds High-Poly to Low-Poly baking. Your MatricX PRO materials bake exactly as before.</p>
+    </div>
+    <div class="new-grid">
+      <div class="new-item"><h3>High-Poly &#9656; Low-Poly</h3><p>Bake a detailed model into the UVs of a game-ready low-poly: Normal, Ambient Occlusion and the material maps. Select both meshes in any order and press Bake. The high-poly needs no UVs and no applied modifiers.</p></div>
+      <div class="new-item"><h3>Pairing, distances and cage &mdash; automatic</h3><p>MatricX Bake works out which mesh is the low-poly, measures how far the rays must reach, and an automatic cage fills in the hard edges straight rays miss. Check reports the result, for example &ldquo;Projection: 100% hit&rdquo;.</p></div>
+      <div class="new-item"><h3>The material on either mesh</h3><p>On the high-poly, a MatricX PRO material bakes into the low-poly's maps, bevels and bump detail included. On the low-poly (Fused Normal), its normal detail is laid over the high-poly's shape with Reoriented Normal Mapping.</p></div>
+      <div class="new-item"><h3>Accuracy tools</h3><p>Preview Cage, Auto-Fit, Anti-Aliasing, and Bake First Island for mirrored parts that share texture space. Missed rays never leave black holes: the normal stays flat and the maps take the low-poly's own material.</p></div>
+      <div class="new-item"><h3>Universal Bake</h3><p>Materials from other add-ons bake their real Base Color, Roughness and Metallic &mdash; Fluent Materializer included.</p></div>
+      <div class="new-item"><h3>Smaller improvements</h3><p>Setup Baked Material always finds the object's latest bake, and the Emission map follows Emission Strength.</p></div>
+      <div class="new-item wide"><h3>Fixed in 1.9.1</h3>
+        <ul class="ticks">
+          <li>Normal maps baked after a decal bake no longer come out yellow (an inverted blue channel). Re-bake any made that way with an older version.</li>
+          <li>Check and the decal bake warn when a decal sits on UVs shared with a mirrored half, where Blender would overwrite it &mdash; and name any decal that baked nothing.</li>
+          <li>Decals matched to the surface in MatricX PRO keep the base material's own color, roughness and metallic after a material bake; only their normal detail is added.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- WORKFLOW -->
   <section id="workflow">
     <div class="section-head">
@@ -616,7 +648,7 @@ footer a:hover { color: var(--orange); }
     </div>
     <div class="steps">
       <div class="step"><div class="n">01</div><h3>Prepare UVs</h3><p>Unwrap, or let Auto-Fix make a clean bake UV beside your own.</p></div>
-      <div class="step"><div class="n">02</div><h3>Bake Maps</h3><p>Choose the scope and the maps, Check, Bake &mdash; then Setup Baked Material.</p></div>
+      <div class="step"><div class="n">02</div><h3>Bake Maps</h3><p>Choose the scope and the maps &mdash; or High-Poly &#9656; Low-Poly &mdash; Check, Bake, then Setup Baked Material.</p></div>
       <div class="step"><div class="n">03<span class="opt">OPTIONAL</span></div><h3>Bake Decals</h3><p>Bake parented or selected decals into the model's UV space.</p></div>
       <div class="step"><div class="n">04<span class="opt">OPTIONAL</span></div><h3>Combine</h3><p>Blend the decal maps over the base material maps.</p></div>
       <div class="step"><div class="n">05<span class="opt">OPTIONAL</span></div><h3>Final Bake</h3><p>Flatten the combined material into one finished texture set.</p></div>
@@ -692,8 +724,8 @@ footer a:hover { color: var(--orange); }
       <div class="spec">
         <h3>In the box</h3>
         <ul>
-          <li><span>Add-on package</span><span><code>MatricX_Bake_1.7.8_Addon.zip</code></span></li>
-          <li><span>Extension package</span><span><code>MatricX_Bake_1.7.8_Blender_Extension.zip</code></span></li>
+          <li><span>Add-on package</span><span><code>MatricX_Bake_1.9.1_Addon.zip</code></span></li>
+          <li><span>Extension package</span><span><code>MatricX_Bake_1.9.1_Blender_Extension.zip</code></span></li>
           <li><span>Documentation</span><span>Included in the add-on &middot; <a href="https://eidosedgestudio.com/MatricX-Bake-Page/MatricX-Bake-User-Guide.html">Online guide</a></span></li>
         </ul>
       </div>
@@ -726,6 +758,18 @@ footer a:hover { color: var(--orange); }
         <div class="answer"><p>No. MatricX Bake bakes any Blender material. It also has built-in support for MatricX PRO 2.1: all 16 imperfections, every material family, its glass and its trim sheets.</p></div>
       </details>
       <details>
+        <summary>Can it bake a high-poly onto a low-poly?</summary>
+        <div class="answer"><p>Yes, since 1.9. In Material Bake set Bake From to High-Poly &#9656; Low-Poly, select both meshes in any order, then Check and Bake. The low-poly needs clean UVs; the high-poly needs none. Setup Baked Material puts the maps on the low-poly.</p></div>
+      </details>
+      <details>
+        <summary>Does it bake Fluent Materializer and other add-ons' materials?</summary>
+        <div class="answer"><p>Yes. Since 1.8, materials from other add-ons bake their real Base Color, Roughness and Metallic, including Fluent Materializer's layer groups.</p></div>
+      </details>
+      <details>
+        <summary>My normal map looks yellow instead of purple. Is that wrong?</summary>
+        <div class="answer"><p>Yes &mdash; a tangent normal map should be mostly purple-blue. Before 1.9.1, normal maps baked after a decal bake in the same file could come out with an inverted blue channel. 1.9.1 fixes it; bake those maps again.</p></div>
+      </details>
+      <details>
         <summary>Can I bake several objects into one texture?</summary>
         <div class="answer"><p>Yes. Set the scope to Selected Objects or a Collection and the Texture Set to One Texture Set. Every part shares one atlas and one material, and keeps its own rotation and scale while baking.</p></div>
       </details>
@@ -754,7 +798,7 @@ footer a:hover { color: var(--orange); }
 
   <!-- FINAL CTA -->
   <section class="final-cta" id="buy">
-    <div class="kicker center">MatricX Bake 1.7.8</div>
+    <div class="kicker center">MatricX Bake 1.9.1</div>
     <h2>Stop Rebuilding Bakes.<br>Start Shipping Assets.</h2>
     <p style="color:#a0a0a0; margin-bottom: 12px;">From node materials to an engine-ready texture set, in one panel.</p>
     <p class="final-price"><b>$79</b>one-time purchase</p>
